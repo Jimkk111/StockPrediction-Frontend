@@ -1,0 +1,37 @@
+/* ========== 全局重置与响应式基准 ========== */
+
+/* 移动端基准: 16px（浏览器默认） */
+/* 平板/桌面基准通过媒体查询逐步放大 */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 1rem;            /* 16px 基准 */
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 平板及以上：略微放大根字号，让 rem 整体缩放 */
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+/* 大屏 */
+@media (min-width: 1440px) {
+  html {
+    font-size: 17px;
+  }
+}

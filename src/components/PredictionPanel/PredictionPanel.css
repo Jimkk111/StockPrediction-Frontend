@@ -1,0 +1,704 @@
+/* ========== 预测执行页面 ========== */
+.prediction-run-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* ========== 预测表单区域 ========== */
+.prediction-form-area {
+  width: 100%;
+}
+
+/* 必填星标 */
+.required-star {
+  color: #ef4444;
+  margin-left: 0.125rem;
+}
+
+/* ========== 股票搜索 ========== */
+.pred-search-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.pred-search-icon {
+  position: absolute;
+  left: 0.625rem;
+  pointer-events: none;
+  flex-shrink: 0;
+}
+
+.pred-search-input {
+  width: 100%;
+  padding: 0.4375rem 0.5rem 0.4375rem 2rem;
+  border: 1px solid #e0e0e0;
+  border-radius: 0.375rem;
+  font-size: 0.8125rem;
+  color: #1a1a1a;
+  background: #fff;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.pred-search-input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.08);
+}
+
+.pred-search-input::placeholder {
+  color: #aaa;
+}
+
+.pred-search-wrapper .mini-spinner {
+  position: absolute;
+  right: 0.625rem;
+}
+
+.pred-search-clear {
+  position: absolute;
+  right: 0.5rem;
+  background: none;
+  border: none;
+  font-size: 0.8125rem;
+  color: #9ca3af;
+  cursor: pointer;
+  padding: 0.125rem;
+  line-height: 1;
+  transition: color 0.2s;
+}
+
+.pred-search-clear:hover {
+  color: #6b7280;
+}
+
+/* 选中提示 */
+.pred-stock-selected {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin-top: 0.375rem;
+  flex-wrap: wrap;
+}
+
+.pred-stock-tag {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #1a1a1a;
+  padding: 0.125rem 0.5rem;
+  background: #eff6ff;
+  border-radius: 0.25rem;
+}
+
+.pred-stock-code-tag {
+  font-size: 0.6875rem;
+  color: #6b7280;
+  padding: 0.0625rem 0.375rem;
+  background: #f3f4f6;
+  border-radius: 0.25rem;
+  font-family: 'SF Mono', 'Cascadia Code', Consolas, monospace;
+}
+
+.pred-stock-hint {
+  font-size: 0.6875rem;
+  color: #9ca3af;
+  margin-left: 0.25rem;
+}
+
+/* 搜索下拉 */
+.pred-search-dropdown {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.5rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  max-height: 15rem;
+  overflow-y: auto;
+}
+
+.pred-search-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 0.75rem;
+  cursor: pointer;
+  font-size: 0.8125rem;
+  transition: background 0.15s;
+}
+
+.pred-search-item:hover {
+  background: #f0f7ff;
+}
+
+.pred-search-item-active {
+  background: #eff6ff;
+}
+
+.pred-si-name {
+  font-weight: 500;
+  color: #1a1a1a;
+}
+
+.pred-si-code {
+  font-size: 0.75rem;
+  color: #9ca3af;
+  font-family: 'SF Mono', 'Cascadia Code', Consolas, monospace;
+}
+
+.pred-search-error {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.8125rem;
+  color: #dc2626;
+}
+
+.pred-search-empty {
+  padding: 0.5rem 0.75rem;
+  font-size: 0.8125rem;
+  color: #9ca3af;
+  text-align: center;
+}
+
+/* ========== 预测执行按钮 ========== */
+.prediction-run-btn {
+  background: #ea580c !important;
+}
+
+.prediction-run-btn:hover:not(:disabled) {
+  background: #c2410c !important;
+}
+
+/* ========== 预测结果区域 ========== */
+.prediction-result-area {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* ========== 聚合追踪图表区域 ========== */
+.prediction-track-charts {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.track-charts-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1.5rem;
+  text-align: center;
+  color: #9ca3af;
+  font-size: 0.8125rem;
+}
+
+/* ========== 图表卡片通用 ========== */
+.chart-card {
+  border: 1px solid #e5e7eb;
+  border-radius: 0.5rem;
+  background: #fff;
+  padding: 1rem;
+}
+
+.chart-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin: 0 0 0.75rem;
+}
+
+/* ========== 信号图例 ========== */
+.signal-legend {
+  display: flex;
+  gap: 1rem;
+  padding: 0.5rem 0 0;
+}
+
+.signal-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.75rem;
+  color: #888;
+}
+
+.signal-dot {
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+}
+
+.signal-dot.buy {
+  background: #ef4444;
+}
+
+.signal-dot.sell {
+  background: #22c55e;
+}
+
+.signal-line-legend {
+  display: inline-block;
+  width: 1rem;
+  height: 3px;
+  border-radius: 1px;
+}
+
+/* ========== 预测英雄卡片 ========== */
+.prediction-hero {
+  border-radius: 0.75rem;
+  overflow: hidden;
+  border: 1px solid #e5e7eb;
+  background: #fff;
+}
+
+.prediction-hero.hero-up {
+  border-color: #fecaca;
+  background: linear-gradient(135deg, #fff5f5 0%, #fff 40%);
+}
+
+.prediction-hero.hero-down {
+  border-color: #bbf7d0;
+  background: linear-gradient(135deg, #f0fdf4 0%, #fff 40%);
+}
+
+.prediction-hero.hero-flat {
+  border-color: #e5e7eb;
+  background: linear-gradient(135deg, #f9fafb 0%, #fff 40%);
+}
+
+.hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.875rem 1.25rem;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.hero-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.hero-stock {
+  font-weight: 700;
+}
+
+.hero-code {
+  font-size: 0.75rem;
+  color: #9ca3af;
+  font-weight: 400;
+}
+
+.hero-body {
+  padding: 1.25rem 1.5rem;
+}
+
+/* 预测价 */
+.hero-price-section {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-bottom: 0.25rem;
+}
+
+.hero-price {
+  font-size: 2.25rem;
+  font-weight: 800;
+  color: #1a1a1a;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.5px;
+}
+
+.hero-up .hero-price {
+  color: #ef4444;
+}
+
+.hero-down .hero-price {
+  color: #22c55e;
+}
+
+.hero-change {
+  font-size: 1.125rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-change.change-up {
+  color: #ef4444;
+}
+
+.hero-down .hero-change {
+  color: #22c55e;
+}
+
+/* 基准价 */
+.hero-baseline {
+  font-size: 0.8125rem;
+  color: #9ca3af;
+  margin-bottom: 1.25rem;
+}
+
+.hero-baseline strong {
+  color: #6b7280;
+  font-weight: 600;
+}
+
+/* 方向 + 信号双卡片 */
+.hero-signals {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.hero-signal-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.75rem 1rem;
+  border-left: 3px solid;
+  border-radius: 0.375rem;
+  background: #fafafa;
+}
+
+.hero-signal-icon {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.hero-signal-label {
+  font-size: 0.6875rem;
+  color: #9ca3af;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 500;
+}
+
+.hero-signal-value {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+/* 验证结果条 */
+.hero-verify {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1.25rem;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.hero-verify.verify-correct {
+  background: #ecfdf5;
+  border-top: 1px solid #a7f3d0;
+  color: #059669;
+}
+
+.hero-verify.verify-wrong {
+  background: #fef2f2;
+  border-top: 1px solid #fecaca;
+  color: #dc2626;
+}
+
+.verify-left {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.verify-right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.verify-actual {
+  font-size: 0.8125rem;
+  color: #6b7280;
+}
+
+.verify-verdict {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  padding: 0.125rem 0.5rem;
+  border-radius: 0.25rem;
+}
+
+.verify-verdict.correct {
+  color: #059669;
+  background: #d1fae5;
+}
+
+.verify-verdict.wrong {
+  color: #dc2626;
+  background: #fee2e2;
+}
+
+/* ========== 匹配按钮 ========== */
+.match-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.375rem 0.75rem;
+  font-size: 0.8125rem;
+  color: #059669;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  border-radius: 0.375rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.match-btn:hover {
+  background: #d1fae5;
+  border-color: #6ee7b7;
+}
+
+/* ========== 匹配对话框 ========== */
+.match-dialog-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 500;
+  animation: fadeIn 0.15s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.match-dialog {
+  background: #fff;
+  border-radius: 0.75rem;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+  width: 90%;
+  max-width: 24rem;
+  animation: slideUp 0.2s ease-out;
+  overflow: hidden;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(10px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.match-dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.875rem 1rem;
+  border-bottom: 1px solid #e5e7eb;
+  background: #fafafa;
+}
+
+.match-dialog-header h4 {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: #1a1a1a;
+}
+
+.match-dialog-close {
+  background: none;
+  border: none;
+  font-size: 1rem;
+  color: #9ca3af;
+  cursor: pointer;
+  padding: 0.25rem;
+  line-height: 1;
+  transition: color 0.2s;
+}
+
+.match-dialog-close:hover {
+  color: #6b7280;
+}
+
+.match-dialog-body {
+  padding: 1rem;
+}
+
+.match-label {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: #555;
+  margin-bottom: 0.5rem;
+}
+
+.match-input {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #e0e0e0;
+  border-radius: 0.5rem;
+  font-size: 1rem;
+  color: #1a1a1a;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.match-input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.match-error {
+  margin-top: 0.5rem;
+  font-size: 0.8125rem;
+  color: #dc2626;
+}
+
+.match-dialog-footer {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  border-top: 1px solid #e5e7eb;
+  background: #fafafa;
+}
+
+.match-cancel-btn {
+  flex: 1;
+  padding: 0.5rem;
+  font-size: 0.8125rem;
+  color: #666;
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 0.375rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.match-cancel-btn:hover {
+  background: #f5f5f5;
+}
+
+.match-submit-btn {
+  flex: 2;
+  padding: 0.5rem;
+  font-size: 0.875rem;
+  color: #fff;
+  background: #059669;
+  border: none;
+  border-radius: 0.375rem;
+  cursor: pointer;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  transition: background 0.2s;
+}
+
+.match-submit-btn:hover:not(:disabled) {
+  background: #047857;
+}
+
+.match-submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ========== 预测列表页面 ========== */
+.prediction-list-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* ========== 预测列表卡片 ========== */
+.prediction-history-item .history-item-header {
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+/* 预测价徽标 */
+.pred-price-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.125rem 0.5rem;
+  border-radius: 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.pred-price-badge.pred-up {
+  background: #fef2f2;
+  color: #ef4444;
+}
+
+.pred-price-badge.pred-down {
+  background: #f0fdf4;
+  color: #22c55e;
+}
+
+.pred-price-badge.pred-flat {
+  background: #f9fafb;
+  color: #6b7280;
+}
+
+.pred-change-inline {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+/* ========== 移动端适配 ========== */
+@media (max-width: 767px) {
+  .hero-price {
+    font-size: 1.75rem;
+  }
+
+  .hero-price-section {
+    flex-direction: column;
+    gap: 0.125rem;
+  }
+
+  .hero-signals {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-verify {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .match-dialog {
+    width: 95%;
+    margin: 0 auto;
+  }
+
+  .match-dialog-footer {
+    flex-direction: column;
+  }
+
+  .match-cancel-btn,
+  .match-submit-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .chart-card {
+    padding: 0.75rem;
+  }
+}

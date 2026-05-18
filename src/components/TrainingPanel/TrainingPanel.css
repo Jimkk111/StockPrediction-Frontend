@@ -1,0 +1,1044 @@
+/* ========== 模型列表页面 ====== */
+.model-list-page {
+  padding: 0;
+}
+
+.retry-btn {
+  margin-left: 1rem;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.8125rem;
+  color: #2563eb;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 0.25rem;
+  cursor: pointer;
+}
+
+.retry-btn:hover {
+  background: #dbeafe;
+}
+
+/* ========== 训练右侧面板（沿用策略侧边栏框架） ========== */
+.training-sidebar .params-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.training-sidebar .param-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.training-sidebar .param-label {
+  font-size: 0.6875rem;
+  color: #888;
+  font-weight: 500;
+}
+
+.training-sidebar .param-input-row {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.training-sidebar .param-slider {
+  flex: 1;
+  height: 0.25rem;
+  -webkit-appearance: none;
+  appearance: none;
+  background: #e0e0e0;
+  border-radius: 0.125rem;
+  outline: none;
+}
+
+.training-sidebar .param-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background: #2563eb;
+  cursor: pointer;
+}
+
+.training-sidebar .param-number {
+  width: 3.5rem;
+  padding: 0.1875rem 0.25rem;
+  border: 1px solid #e0e0e0;
+  border-radius: 0.25rem;
+  font-size: 0.6875rem;
+  text-align: center;
+  outline: none;
+}
+
+.training-sidebar .param-number:focus {
+  border-color: #2563eb;
+}
+
+.training-sidebar .param-select {
+  width: 100%;
+  padding: 0.3125rem 0.5rem;
+  border: 1px solid #e0e0e0;
+  border-radius: 0.375rem;
+  font-size: 0.8125rem;
+  color: #1a1a1a;
+  background: #fff;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.training-sidebar .param-select:focus {
+  border-color: #2563eb;
+}
+
+.training-sidebar .multi-select-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding: 0.25rem 0;
+}
+
+.training-sidebar .checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.8125rem;
+  color: #1a1a1a;
+  cursor: pointer;
+  background: #f5f5f5;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+  border: 1px solid #e0e0e0;
+  transition: background 0.15s;
+}
+
+.training-sidebar .checkbox-label:hover {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+}
+
+.training-sidebar .checkbox-label input[type="checkbox"] {
+  accent-color: #2563eb;
+  cursor: pointer;
+}
+
+/* 必选 checkbox（disabled 态） */
+.checkbox-label.checkbox-required {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+  color: #1e40af;
+  font-weight: 500;
+  cursor: default;
+}
+
+.checkbox-label.checkbox-required:hover {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+}
+
+.checkbox-label.checkbox-required input[type="checkbox"] {
+  cursor: default;
+  accent-color: #2563eb;
+}
+
+/* 必选标签 */
+.required-badge {
+  margin-left: auto;
+  font-size: 0.625rem;
+  font-weight: 600;
+  color: #2563eb;
+  background: #dbeafe;
+  padding: 0.0625rem 0.3125rem;
+  border-radius: 0.125rem;
+  letter-spacing: 0.3px;
+}
+
+/* ========== 数据源选择区段 ========== */
+.param-section-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.section-label {
+  font-size: 0.6875rem;
+  color: #888;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* 分段选择器 */
+.data-source-tabs {
+  display: flex;
+  border: 1px solid #e0e0e0;
+  border-radius: 0.375rem;
+  overflow: hidden;
+  background: #f5f5f5;
+}
+
+.source-tab {
+  flex: 1;
+  padding: 0.375rem 0.5rem;
+  font-size: 0.75rem;
+  color: #666;
+  background: transparent;
+  border: none;
+  border-right: 1px solid #e0e0e0;
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+
+.source-tab:last-child {
+  border-right: none;
+}
+
+.source-tab:hover {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.source-tab.active {
+  background: #2563eb;
+  color: #fff;
+  font-weight: 600;
+}
+
+.source-tab.active:hover {
+  background: #1d4ed8;
+}
+
+/* 默认模式提示 */
+.data-source-hint {
+  font-size: 0.75rem;
+  color: #9ca3af;
+  font-style: italic;
+  padding: 0.25rem 0;
+}
+
+/* 分隔线 */
+.param-divider {
+  height: 1px;
+  background: #e5e7eb;
+  margin: 0.25rem 0;
+}
+
+/* 数据集加载 / 空状态 */
+.dataset-loading {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.75rem;
+  color: #888;
+  padding: 0.25rem 0;
+}
+
+.dataset-empty {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.75rem;
+  color: #888;
+  padding: 0.25rem 0;
+}
+
+.dataset-link {
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.dataset-link:hover {
+  text-decoration: underline;
+}
+
+.training-sidebar .param-item--bool {
+  flex-direction: row;
+  align-items: center;
+}
+
+.training-sidebar .param-item--bool .checkbox-label {
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+.training-sidebar .sidebar-footer {
+  flex-shrink: 0;
+  padding: 0.75rem;
+  border-top: 1px solid #e0e0e0;
+  background-color: #fafafa;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.training-sidebar .reset-btn {
+  flex: 1;
+  font-size: 0.8125rem;
+  color: #666;
+  background: #f5f5f5;
+  border: 1px solid #e0e0e0;
+  border-radius: 0.375rem;
+  padding: 0.5rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.training-sidebar .reset-btn:hover {
+  background: #e9ecef;
+  color: #1a1a1a;
+}
+
+.training-sidebar .run-btn {
+  flex: 2;
+  width: auto;
+  padding: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  background: #7c3aed;
+  color: #fff;
+  border: none;
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.training-sidebar .run-btn:hover:not(:disabled) {
+  background: #6d28d9;
+}
+
+.training-sidebar .run-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.training-sidebar .run-btn svg {
+  flex-shrink: 0;
+}
+
+.spinner {
+  display: inline-block;
+  width: 0.875rem;
+  height: 0.875rem;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+
+/* ========== 训练布局 ====== */
+.training-layout {
+  /* 右侧无面板时，main-content 会自动撑满 */
+}
+
+.training-body {
+  /* 覆盖 content-body 的 padding，统一在子组件控制 */
+  padding: 1rem 1.25rem;
+}
+
+/* ========== 训练主页主容器 ====== */
+.training-main {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* ========== 参数表单卡片 ====== */
+.model-form-card {
+  border: 1px solid #e0e0e0;
+  border-radius: 0.5rem;
+  background: #fff;
+  overflow: hidden;
+}
+
+.form-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.875rem 1rem;
+  cursor: pointer;
+  background: #fafafa;
+  border-bottom: 1px solid #e0e0e0;
+  transition: background 0.2s;
+}
+
+.form-card-header:hover {
+  background: #f0f0f0;
+}
+
+.form-card-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.form-card-body {
+  padding: 1rem;
+}
+
+.form-params-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: 0.875rem;
+  margin-bottom: 1rem;
+}
+
+.form-param-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.form-param-label {
+  font-size: 0.75rem;
+  color: #888;
+  font-weight: 500;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid #f0f0f0;
+}
+
+.form-actions .reset-btn {
+  padding: 0.5rem 1rem;
+  font-size: 0.8125rem;
+  color: #666;
+  background: #f5f5f5;
+  border: 1px solid #e0e0e0;
+  border-radius: 0.375rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.form-actions .reset-btn:hover {
+  background: #e9ecef;
+  color: #1a1a1a;
+}
+
+.form-actions .run-btn {
+  padding: 0.5rem 1.25rem;
+  font-size: 0.875rem;
+  color: #fff;
+  background: #7c3aed;
+  border: none;
+  border-radius: 0.375rem;
+  cursor: pointer;
+  transition: background 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.form-actions .run-btn:hover:not(:disabled) {
+  background: #6d28d9;
+}
+
+.form-actions .run-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ========== 展开图标旋转 ====== */
+.expand-icon {
+  color: #aaa;
+  transition: transform 0.25s ease;
+}
+
+.expand-icon.rotate {
+  transform: rotate(180deg);
+}
+
+/* ========== 状态卡颜色 ====== */
+.stat-completed { border-left-color: #22c55e !important; }
+.stat-failed { border-left-color: #ef4444 !important; }
+.stat-pending { border-left-color: #f59e0b !important; }
+.stat-training { border-left-color: #3b82f6 !important; }
+
+/* ========== 模型列表刷新按钮 ====== */
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.section-header .section-title {
+  margin: 0;
+}
+
+.refresh-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 1px solid #e0e0e0;
+  border-radius: 0.375rem;
+  background: #fff;
+  cursor: pointer;
+  color: #888;
+  transition: all 0.2s;
+}
+
+.refresh-btn:hover {
+  border-color: #2563eb;
+  color: #2563eb;
+  background: #eff6ff;
+}
+
+/* ========== 参数选择器 ========== */
+.param-select {
+  width: 100%;
+  padding: 0.375rem 0.5rem;
+  border: 1px solid #e0e0e0;
+  border-radius: 0.375rem;
+  font-size: 0.8125rem;
+  color: #1a1a1a;
+  background: #fff;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.param-select:focus {
+  border-color: #2563eb;
+}
+
+/* ========== 多选 checkbox ========== */
+.multi-select-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.75rem;
+  color: #555;
+  cursor: pointer;
+  padding: 0.1875rem 0.5rem;
+  border: 1px solid #e0e0e0;
+  border-radius: 0.25rem;
+  transition: all 0.15s;
+  background: #fff;
+}
+
+.checkbox-label:hover {
+  border-color: #2563eb;
+}
+
+.checkbox-label input:checked + span {
+  color: #2563eb;
+  font-weight: 500;
+}
+
+.checkbox-label input[type="checkbox"] {
+  width: 0.75rem;
+  height: 0.75rem;
+  accent-color: #2563eb;
+}
+
+/* ========== Toggle 开关 ========== */
+.toggle-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+.toggle-label input[type="checkbox"] {
+  display: none;
+}
+
+.toggle-switch {
+  position: relative;
+  width: 2.25rem;
+  height: 1.25rem;
+  background: #d1d5db;
+  border-radius: 0.625rem;
+  transition: background 0.2s;
+  flex-shrink: 0;
+}
+
+.toggle-switch::after {
+  content: '';
+  position: absolute;
+  top: 0.125rem;
+  left: 0.125rem;
+  width: 1rem;
+  height: 1rem;
+  background: #fff;
+  border-radius: 50%;
+  transition: transform 0.2s;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+}
+
+.toggle-label input:checked + .toggle-switch {
+  background: #2563eb;
+}
+
+.toggle-label input:checked + .toggle-switch::after {
+  transform: translateX(1rem);
+}
+
+.toggle-text {
+  font-size: 0.75rem;
+  color: #888;
+}
+
+/* ========== 训练按钮 ========== */
+.training-run-btn {
+  background: #7c3aed !important;
+}
+
+.training-run-btn:hover:not(:disabled) {
+  background: #6d28d9 !important;
+}
+
+/* ========== 训练错误横幅 ========== */
+.training-error-banner {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.875rem 1rem;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 0.5rem;
+  color: #dc2626;
+  font-size: 0.875rem;
+}
+
+.training-error-banner svg {
+  flex-shrink: 0;
+}
+
+/* ========== 网络结构展示 ========== */
+.network-layers {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem 0;
+}
+
+.network-layer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.layer-connector {
+  width: 2px;
+  height: 0.5rem;
+  background: #e0e0e0;
+}
+
+.network-layer:first-child .layer-connector {
+  display: none;
+}
+
+.layer-node {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.625rem 1rem;
+  border: 1px solid #e0e0e0;
+  border-radius: 0.5rem;
+  background: #fafafa;
+  width: 100%;
+  max-width: 22.5rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.layer-node:hover {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.1);
+}
+
+.layer-icon {
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+.layer-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.layer-type {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #2563eb;
+  letter-spacing: 0.5px;
+}
+
+.layer-detail {
+  font-size: 0.6875rem;
+  color: #888;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ========== 状态徽标 ========== */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.0625rem 0.5rem;
+  border-radius: 0.25rem;
+  font-size: 0.6875rem;
+  font-weight: 500;
+}
+
+/* ========== 训练历史项 ========== */
+.training-history-item .history-item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.history-item-header-left {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.history-item-header-right {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.delete-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: none;
+  border-radius: 0.25rem;
+  background: transparent;
+  color: #aaa;
+  cursor: pointer;
+  transition: all 0.2s;
+  padding: 0;
+}
+
+.delete-btn:hover {
+  color: #ef4444;
+  background: #fef2f2;
+}
+
+.delete-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.mini-spinner {
+  display: inline-block;
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 2px solid #e0e0e0;
+  border-top-color: #ef4444;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ========== 实时训练进度面板 ========== */
+.live-training-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.live-training-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.875rem 1rem;
+  background: linear-gradient(135deg, #eff6ff 0%, #f0f0ff 100%);
+  border: 1px solid #bfdbfe;
+  border-radius: 0.5rem;
+}
+
+.live-training-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #1e40af;
+}
+
+.live-pulse {
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: #3b82f6;
+  animation: pulse-glow 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.6); }
+  50% { opacity: 0.7; box-shadow: 0 0 0 0.375rem rgba(59, 130, 246, 0); }
+}
+
+.live-job-id {
+  font-size: 0.75rem;
+  color: #6366f1;
+  background: #eef2ff;
+  padding: 0.0625rem 0.375rem;
+  border-radius: 0.25rem;
+  font-weight: 500;
+}
+
+.cancel-training-btn {
+  padding: 0.375rem 0.875rem;
+  font-size: 0.8125rem;
+  color: #6b7280;
+  background: #fff;
+  border: 1px solid #d1d5db;
+  border-radius: 0.375rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.cancel-training-btn:hover {
+  color: #dc2626;
+  border-color: #fca5a5;
+  background: #fef2f2;
+}
+
+/* ========== 进度条 ========== */
+.progress-bar-container {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0 0.25rem;
+}
+
+.progress-bar-track {
+  flex: 1;
+  height: 0.5rem;
+  background: #e5e7eb;
+  border-radius: 0.25rem;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #3b82f6, #6366f1);
+  border-radius: 0.25rem;
+  transition: width 0.3s ease;
+  position: relative;
+}
+
+.progress-bar-fill::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.3) 50%,
+    transparent 100%
+  );
+  animation: progress-shimmer 2s infinite;
+}
+
+@keyframes progress-shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.progress-bar-text {
+  font-size: 0.75rem;
+  color: #6b7280;
+  white-space: nowrap;
+  min-width: 8.5rem;
+  text-align: right;
+}
+
+/* ========== 实时指标卡片 ========== */
+.live-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+
+.live-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.75rem;
+  background: #fafafa;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.5rem;
+  transition: border-color 0.2s;
+}
+
+.live-metric:hover {
+  border-color: #bfdbfe;
+}
+
+.live-metric-label {
+  font-size: 0.6875rem;
+  color: #9ca3af;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.live-metric-value {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  font-variant-numeric: tabular-nums;
+}
+
+.live-metric-value.loss-value {
+  color: #2563eb;
+}
+
+.live-metric-value.best-value {
+  color: #059669;
+}
+
+/* ========== Loss 曲线标题附加 epoch 信息 ========== */
+.chart-title-epoch {
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: #9ca3af;
+  margin-left: 0.5rem;
+}
+
+/* ========== 空状态 ========== */
+.training-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 1rem;
+  text-align: center;
+}
+
+.empty-icon {
+  margin-bottom: 1rem;
+  opacity: 0.6;
+}
+
+.empty-text {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #9ca3af;
+  margin: 0 0 0.375rem;
+}
+
+.empty-subtext {
+  font-size: 0.8125rem;
+  color: #d1d5db;
+  margin: 0;
+}
+
+/* ========== 移动端适配 ========== */
+@media (max-width: 767px) {
+  .training-sidebar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    z-index: 200;
+    height: 100vh;
+    width: 80%;
+    max-width: 17.5rem;
+    min-width: 0;
+    transform: translateX(100%);
+    visibility: hidden;
+    box-shadow: none;
+    display: flex;
+  }
+
+  .training-sidebar.hidden {
+    display: flex;
+    transform: translateX(100%);
+    visibility: hidden;
+  }
+
+  .training-sidebar.mobile-open {
+    transform: translateX(0);
+    visibility: visible;
+    box-shadow: -0.25rem 0 1.5rem rgba(0, 0, 0, 0.15);
+  }
+
+  .network-layers {
+    align-items: stretch;
+  }
+
+  .layer-node {
+    max-width: none;
+  }
+
+  .form-params-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-actions {
+    flex-direction: column;
+  }
+
+  .form-actions .reset-btn,
+  .form-actions .run-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .live-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .progress-bar-container {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .progress-bar-text {
+    text-align: center;
+  }
+
+  .live-training-header {
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: stretch;
+  }
+
+  .cancel-training-btn {
+    align-self: flex-end;
+  }
+}

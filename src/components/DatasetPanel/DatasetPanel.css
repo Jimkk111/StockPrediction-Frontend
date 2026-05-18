@@ -1,0 +1,774 @@
+/* ========== 数据获取页面 ========== */
+.data-fetch-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* ===== 通用卡片 ===== */
+.df-card {
+  border: 1px solid #e0e0e0;
+  border-radius: 0.5rem;
+  background: #fff;
+}
+
+.df-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  background: #fafafa;
+  border-bottom: 1px solid #e0e0e0;
+  border-radius: 0.5rem 0.5rem 0 0;
+}
+
+.df-card-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.df-step-done {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #16a34a;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  padding: 0.0625rem 0.5rem;
+  border-radius: 0.25rem;
+}
+
+.df-card-body {
+  padding: 1rem;
+}
+
+/* ===== 搜索框 ===== */
+.df-search-wrapper {
+  position: relative;
+}
+
+.df-search-input {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  padding-right: 2.5rem;
+  border: 1px solid #e0e0e0;
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.df-search-input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.1);
+}
+
+.df-search-spinner {
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.df-search-dropdown {
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 0.375rem;
+  box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.15);
+  list-style: none;
+  padding: 0.25rem 0;
+  max-height: 15rem;
+  overflow-y: auto;
+}
+
+.df-search-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 0.75rem;
+  cursor: pointer;
+  transition: background 0.15s;
+  font-size: 0.8125rem;
+}
+
+.df-search-item:hover {
+  background: #eff6ff;
+}
+
+.df-search-item-active {
+  background: #dbeafe;
+}
+
+.df-clear-stock {
+  margin-left: 0.5rem;
+  width: 1.25rem;
+  height: 1.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  background: #bbf7d0;
+  color: #166534;
+  font-size: 0.625rem;
+  cursor: pointer;
+  transition: all 0.15s;
+  padding: 0;
+}
+
+.df-clear-stock:hover {
+  background: #dc2626;
+  color: #fff;
+}
+
+.df-stock-name {
+  font-weight: 500;
+  color: #1a1a1a;
+}
+
+.df-stock-code {
+  color: #888;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.df-search-empty {
+  padding: 0.75rem;
+  text-align: center;
+  color: #999;
+  font-size: 0.8125rem;
+}
+
+.df-search-error {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.75rem;
+  color: #dc2626;
+  font-size: 0.8125rem;
+}
+
+/* ===== 已选股票提示 ===== */
+.df-selected-stock {
+  margin-top: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 0.375rem;
+  font-size: 0.8125rem;
+  color: #166534;
+}
+
+.df-stock-code-tag {
+  display: inline-block;
+  margin-left: 0.5rem;
+  padding: 0.0625rem 0.375rem;
+  background: #dcfce7;
+  border-radius: 0.25rem;
+  font-size: 0.75rem;
+  color: #15803d;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ===== 选中股票后的预览区域 ===== */
+.df-preview-area {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* ===== 工具栏（参数 + 特征下拉 + 创建按钮） ===== */
+.df-toolbar {
+  display: flex;
+  align-items: flex-end;
+  gap: 1rem;
+  padding: 0.875rem 1rem;
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 0.5rem;
+}
+
+.df-toolbar-params {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.df-toolbar-actions {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.df-toolbar .df-param-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.df-toolbar .df-param-label {
+  font-size: 0.6875rem;
+  color: #888;
+  font-weight: 500;
+}
+
+.df-toolbar .df-param-select,
+.df-toolbar .df-param-input {
+  padding: 0.375rem 0.5rem;
+  border: 1px solid #e0e0e0;
+  border-radius: 0.375rem;
+  font-size: 0.8125rem;
+  color: #1a1a1a;
+  background: #fff;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.df-toolbar .df-param-select:focus,
+.df-toolbar .df-param-input:focus {
+  border-color: #2563eb;
+}
+
+/* ===== 特征下拉（工具栏内） ===== */
+.df-feature-select-toolbar {
+  padding: 0.375rem 0.5rem;
+  border: 1px solid #e0e0e0;
+  border-radius: 0.375rem;
+  font-size: 0.8125rem;
+  color: #1a1a1a;
+  background: #fff;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.2s;
+  min-width: 9rem;
+}
+
+.df-feature-select-toolbar:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.1);
+}
+
+/* ===== 创建数据集按钮 ===== */
+.df-create-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.375rem 0.875rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: #7c3aed;
+  background: #fff;
+  border: 1px solid #c4b5fd;
+  border-radius: 0.375rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.df-create-btn:hover {
+  background: #faf5ff;
+  border-color: #a78bfa;
+}
+
+.df-create-btn-active {
+  background: #7c3aed;
+  color: #fff;
+  border-color: #7c3aed;
+}
+
+.df-create-btn-active:hover {
+  background: #6d28d9;
+}
+
+/* ===== 错误横幅 ===== */
+.df-error-banner {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 0.5rem;
+  color: #dc2626;
+  font-size: 0.875rem;
+}
+
+/* ===== 图表区域 ===== */
+.df-chart-area {
+  border: 1px solid #e0e0e0;
+  border-radius: 0.5rem;
+  background: #fff;
+  overflow: hidden;
+}
+
+.df-chart-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.625rem 1rem;
+  background: #fafafa;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.df-chart-info {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.df-chart-title {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.df-data-count {
+  font-size: 0.6875rem;
+  font-weight: 400;
+  color: #9ca3af;
+  background: #f3f4f6;
+  padding: 0.0625rem 0.5rem;
+  border-radius: 0.25rem;
+}
+
+.df-chart-feature-tag {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: #2563eb;
+  background: #eff6ff;
+  padding: 0.0625rem 0.5rem;
+  border-radius: 0.25rem;
+  border: 1px solid #bfdbfe;
+}
+
+/* loading 提示 */
+.df-loading-hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1.5rem;
+  color: #888;
+  font-size: 0.8125rem;
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 0.5rem;
+}
+
+.df-chart-container {
+  padding: 0.75rem 0.5rem;
+}
+
+.df-no-data {
+  text-align: center;
+  color: #999;
+  padding: 2rem;
+  font-size: 0.875rem;
+}
+
+
+/* ===== 保存面板（展开） ===== */
+.df-save-panel {
+  border: 1px solid #c4b5fd;
+  border-radius: 0.5rem;
+  background: #faf5ff;
+  padding: 1rem;
+}
+
+.df-save-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.df-save-panel-title {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #5b21b6;
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.df-save-panel-close {
+  width: 1.5rem;
+  height: 1.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: #7c3aed;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: all 0.15s;
+  padding: 0;
+}
+
+.df-save-panel-close:hover {
+  background: #ddd6fe;
+  color: #5b21b6;
+}
+
+/* ===== 保存数据集内部 ===== */
+.df-save-row {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.df-save-input {
+  flex: 1;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #e0e0e0;
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+  outline: none;
+  transition: border-color 0.2s;
+  background: #fff;
+}
+
+.df-save-input:focus {
+  border-color: #7c3aed;
+  box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.1);
+}
+
+.df-save-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #fff;
+  background: #7c3aed;
+  border: none;
+  border-radius: 0.375rem;
+  cursor: pointer;
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+
+.df-save-btn:hover:not(:disabled) {
+  background: #6d28d9;
+}
+
+.df-save-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.df-save-config-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin-top: 0.5rem;
+}
+
+.df-config-tag {
+  font-size: 0.6875rem;
+  color: #6b7280;
+  background: #f3f4f6;
+  padding: 0.125rem 0.5rem;
+  border-radius: 0.25rem;
+  border: 1px solid #e5e7eb;
+}
+
+.df-save-msg {
+  margin-top: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.375rem;
+  font-size: 0.8125rem;
+}
+
+.df-save-msg.success {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: #166534;
+}
+
+.df-save-msg.error {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #dc2626;
+}
+
+/* ===== 保存面板内特征列多选 ===== */
+.df-save-columns-section {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid #e9d5ff;
+}
+
+.df-save-columns-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #6b7280;
+  margin-bottom: 0.5rem;
+}
+
+.df-save-columns-count {
+  font-size: 0.6875rem;
+  color: #7c3aed;
+  background: #f3e8ff;
+  padding: 0.0625rem 0.375rem;
+  border-radius: 0.25rem;
+}
+
+.df-save-columns-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.df-save-col-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.25rem;
+  background: #fff;
+  cursor: pointer;
+  font-size: 0.75rem;
+  color: #555;
+  transition: all 0.15s;
+}
+
+.df-save-col-chip:hover {
+  border-color: #a78bfa;
+  background: #faf5ff;
+}
+
+.df-save-col-chip-active {
+  border-color: #7c3aed;
+  background: #f3e8ff;
+  color: #5b21b6;
+}
+
+.df-save-col-chip input[type="checkbox"] {
+  width: 0.75rem;
+  height: 0.75rem;
+  accent-color: #7c3aed;
+  cursor: pointer;
+}
+
+.df-save-columns-empty {
+  font-size: 0.8125rem;
+  color: #999;
+  padding: 0.5rem;
+}
+
+/* ===== 空状态引导 ===== */
+.df-empty-hint {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1rem;
+  text-align: center;
+}
+
+.df-empty-hint p {
+  font-size: 0.875rem;
+  color: #9ca3af;
+  margin-top: 0.75rem;
+}
+
+/* ========== 数据集列表页面 ========== */
+.dataset-list-page {
+  padding: 0;
+}
+
+.dataset-list-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
+  gap: 0.75rem;
+}
+
+.dataset-card {
+  border: 1px solid #e0e0e0;
+  border-radius: 0.5rem;
+  background: #fafafa;
+  padding: 0.875rem;
+  transition: all 0.2s;
+}
+
+.dataset-card:hover {
+  border-color: #2563eb;
+  background: #eff6ff;
+}
+
+.dataset-card-header {
+  margin-bottom: 0.5rem;
+}
+
+.dataset-card-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.375rem;
+}
+
+.dataset-card-name {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #1a1a1a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dataset-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.dataset-meta-tag {
+  font-size: 0.6875rem;
+  color: #6b7280;
+  background: #f3f4f6;
+  padding: 0.0625rem 0.375rem;
+  border-radius: 0.25rem;
+}
+
+.dataset-card-body {
+  margin-bottom: 0.625rem;
+}
+
+.dataset-columns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.dataset-col-tag {
+  font-size: 0.6875rem;
+  color: #2563eb;
+  background: #eff6ff;
+  padding: 0.0625rem 0.375rem;
+  border-radius: 0.25rem;
+  border: 1px solid #bfdbfe;
+}
+
+.dataset-error-msg {
+  font-size: 0.75rem;
+  color: #dc2626;
+  margin-top: 0.375rem;
+}
+
+.dataset-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid #e5e7eb;
+}
+
+.dataset-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.625rem;
+  font-size: 0.75rem;
+  border: 1px solid #e0e0e0;
+  border-radius: 0.25rem;
+  background: #fff;
+  cursor: pointer;
+  color: #555;
+  transition: all 0.15s;
+}
+
+.dataset-action-btn:hover:not(:disabled) {
+  border-color: #2563eb;
+  color: #2563eb;
+  background: #eff6ff;
+}
+
+.dataset-action-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.dataset-action-btn.delete-action-btn:hover:not(:disabled) {
+  border-color: #fca5a5;
+  color: #ef4444;
+  background: #fef2f2;
+}
+
+.dataset-card-date {
+  margin-left: auto;
+  font-size: 0.6875rem;
+  color: #bbb;
+}
+
+/* ========== 移动端适配 ========== */
+@media (max-width: 767px) {
+  .df-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .df-toolbar-params {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .df-toolbar .df-param-item {
+    flex: 1;
+    min-width: 5rem;
+  }
+
+  .df-toolbar-actions {
+    flex-wrap: wrap;
+  }
+
+  .df-feature-select-toolbar {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .df-create-btn {
+    flex: 1;
+    justify-content: center;
+  }
+
+  .df-save-row {
+    flex-direction: column;
+  }
+
+  .df-save-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .dataset-list-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .df-toolbar-params {
+    grid-template-columns: 1fr 1fr;
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .df-toolbar .df-param-item {
+    min-width: 0;
+  }
+}
