@@ -1,4 +1,4 @@
-import { getAuthHeaders, throwIfAuthError, handleResponse } from './apiClient'
+import { handleResponse } from './apiClient'
 
 const API_BASE = '/api/prediction'
 
@@ -9,7 +9,7 @@ const API_BASE = '/api/prediction'
 export async function runPrediction(body = {}) {
   const res = await fetch(`${API_BASE}/run`, {
     method: 'POST',
-    headers: getAuthHeaders(),
+    headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(body),
   })
   return handleResponse(res, '预测执行失败')
@@ -20,14 +20,8 @@ export async function runPrediction(body = {}) {
  * GET /api/prediction/list?skip=0&limit=20
  */
 export async function getPredictionList(skip = 0, limit = 20) {
-  const res = await fetch(`${API_BASE}/list?skip=${skip}&limit=${limit}`, {
-    headers: getAuthHeaders(),
-  })
-  throwIfAuthError(res)
-  if (!res.ok) {
-    throw new Error(`获取预测列表失败 (${res.status})`)
-  }
-  return res.json()
+  const res = await fetch(`${API_BASE}/list?skip=${skip}&limit=${limit}`)
+  return handleResponse(res, '获取预测列表失败')
 }
 
 /**
@@ -35,14 +29,8 @@ export async function getPredictionList(skip = 0, limit = 20) {
  * GET /api/prediction/{id}
  */
 export async function getPredictionDetail(id) {
-  const res = await fetch(`${API_BASE}/${id}`, {
-    headers: getAuthHeaders(),
-  })
-  throwIfAuthError(res)
-  if (!res.ok) {
-    throw new Error(`获取预测详情失败 (${res.status})`)
-  }
-  return res.json()
+  const res = await fetch(`${API_BASE}/${id}`)
+  return handleResponse(res, '获取预测详情失败')
 }
 
 /**
@@ -52,7 +40,7 @@ export async function getPredictionDetail(id) {
 export async function matchPrediction(id, actualPrice) {
   const res = await fetch(`${API_BASE}/${id}/match`, {
     method: 'PUT',
-    headers: getAuthHeaders(),
+    headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ actual_price: actualPrice }),
   })
   return handleResponse(res, '匹配实际价失败')
@@ -65,7 +53,6 @@ export async function matchPrediction(id, actualPrice) {
 export async function deletePrediction(id) {
   const res = await fetch(`${API_BASE}/${id}`, {
     method: 'DELETE',
-    headers: getAuthHeaders(),
   })
   return handleResponse(res, '删除预测记录失败')
 }

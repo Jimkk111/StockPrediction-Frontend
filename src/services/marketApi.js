@@ -1,4 +1,4 @@
-import { getAuthHeaders, throwIfAuthError, handleResponse } from './apiClient'
+import { handleResponse } from './apiClient'
 
 const API_BASE = '/api/market'
 
@@ -8,9 +8,7 @@ const API_BASE = '/api/market'
  */
 export async function searchStock(keyword, limit = 20) {
   const params = new URLSearchParams({ keyword, limit: String(limit) })
-  const res = await fetch(`${API_BASE}/search?${params}`, {
-    headers: getAuthHeaders(),
-  })
+  const res = await fetch(`${API_BASE}/search?${params}`)
   return handleResponse(res, '搜索股票失败')
 }
 
@@ -20,9 +18,7 @@ export async function searchStock(keyword, limit = 20) {
  */
 export async function getMarketFeatures(type = 'stock') {
   const params = new URLSearchParams({ type })
-  const res = await fetch(`${API_BASE}/features?${params}`, {
-    headers: getAuthHeaders(),
-  })
+  const res = await fetch(`${API_BASE}/features?${params}`)
   return handleResponse(res, '获取特征列表失败')
 }
 
@@ -39,8 +35,6 @@ export async function getKline({ symbol, period, start_date, end_date, adjust, c
   if (adjust) params.set('adjust', adjust)
   if (columns?.length) params.set('columns', columns.join(','))
 
-  const res = await fetch(`${API_BASE}/kline?${params}`, {
-    headers: getAuthHeaders(),
-  })
+  const res = await fetch(`${API_BASE}/kline?${params}`)
   return handleResponse(res, '获取 K 线数据失败')
 }
