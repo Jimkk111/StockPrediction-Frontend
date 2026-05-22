@@ -107,27 +107,3 @@ src/
 └── index.css                    # rem 基准 & 全局响应式媒体查询
 ```
 
-## 架构设计要点
-
-### 响应式三栏布局
-
-- **桌面端**：`display: flex`，左侧 15rem / 中间 flex:1 / 右侧 17.5rem
-- **移动端 (≤767px)**：侧边栏变为 `position: fixed` overlay，通过 `transform: translateX` 实现滑动进出，叠加半透明遮罩层 (`z-index: 150`)
-- 侧边栏 `z-index: 200`，`transition: 0.3s ease` 动画
-
-### 全局异常捕获
-
-`ErrorBoundary` 包裹整个 `<DashboardLayout />`，`getDerivedStateFromError` 捕获渲染异常，展示降级 UI（错误信息 + 重新加载按钮），防止组件级异常导致白屏。
-
-### 搜索防抖 + Portal 浮层
-
-`useSearchDropdown` Hook 封装：
-- **300ms 防抖**：连续输入只发最后一次 API 请求
-- **Portal 到 document.body**：避免父容器 `overflow: hidden` / `z-index` 层叠上下文裁切
-- **getBoundingClientRect 定位**：下拉框 `position: fixed` 精确贴在输入框下方
-- **scroll 事件跟踪**：页面滚动时自动重新定位
-- **点击外部关闭**：`mousedown` 监听，点击输入框和下拉框之外的区域自动收起
-
-### React Compiler 自动优化
-
-通过 `@rolldown/plugin-babel` + `reactCompilerPreset()` 在 Vite 8 构建时自动对组件进行 memoization 和跳过不必要的重渲染，无需手动写 `useMemo` / `useCallback` / `React.memo`。
