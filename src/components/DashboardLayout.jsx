@@ -1,4 +1,6 @@
-import { useState, useCallback } from 'react'
+import { useState, useEffect, useRef, useCallback } from 'react'
+import { useAppSelector, useAppDispatch } from '../store/hooks'
+import { selectActiveView, setActiveView } from '../store/viewSlice'
 import LeftSidebar from './LeftSidebar'
 import MainContent from './MainContent'
 import RightSidebar from './RightSidebar'
@@ -18,7 +20,8 @@ import { useTraining } from '../hooks/useTraining'
 import '../App.css'
 
 function DashboardLayout() {
-  const [activeView, setActiveView] = useState(VIEWS.PREDICTION_LIST)
+  const dispatch = useAppDispatch()
+  const activeView = useAppSelector(selectActiveView)
 
   const backtest = useBacktest()
   const training = useTraining()
@@ -28,14 +31,18 @@ function DashboardLayout() {
 
   const globalError = backtest.error || training.error
 
-  const handleViewChange = useCallback((view) => {
-    setActiveView(view)
-    if (view !== VIEWS.MODEL_TRAINING) {
+  // activeView 切换时的副作用：清空模型选中 & 清空错误
+  const prevViewRef = useRef(activeView)
+  useEffect(() => {
+    if (prevViewRef.current === activeView) return
+    prevViewRef.current = activeView
+
+    if (activeView !== VIEWS.MODEL_TRAINING) {
       training.setSelectedModelId(null)
     }
     backtest.setError(null)
     training.setError(null)
-  }, [backtest, training])
+  }, [activeView, backtest, training])
 
   const closeMobileSidebars = useCallback(() => {
     setMobileLeftOpen(false)
@@ -59,8 +66,6 @@ function DashboardLayout() {
     <div className="app-container">
       <LeftSidebar
         className={mobileLeftOpen ? 'mobile-open' : ''}
-        activeView={activeView}
-        onViewChange={handleViewChange}
       />
 
       {isBacktestRun ? (
@@ -77,8 +82,6 @@ function DashboardLayout() {
       ) : isBacktestHistory ? (
         <main className="main-content training-layout">
           <Header
-            activeView={activeView}
-            onViewChange={handleViewChange}
             selectedModelId={null}
             onToggleLeftSidebar={() => setMobileLeftOpen((v) => !v)}
           />
@@ -86,7 +89,7 @@ function DashboardLayout() {
             <BacktestHistoryPage
               onSelect={(id) => {
                 backtest.handleBacktestHistorySelect(id)
-                setActiveView(VIEWS.BACKTEST_RUN)
+                dispatch(setActiveView(VIEWS.BACKTEST_RUN))
               }}
               refreshTrigger={backtest.refreshTrigger}
             />
@@ -96,8 +99,6 @@ function DashboardLayout() {
       ) : isModelView ? (
         <main className="main-content training-layout">
           <Header
-            activeView={activeView}
-            onViewChange={handleViewChange}
             selectedModelId={training.selectedModelId}
             onToggleLeftSidebar={() => setMobileLeftOpen((v) => !v)}
             onToggleRightSidebar={isModelTraining ? () => setMobileRightOpen((v) => !v) : undefined}
@@ -115,7 +116,7 @@ function DashboardLayout() {
             {isModelList && (
               <ModelListPage onSelectModel={(id) => {
                 training.handleSelectModel(id)
-                setActiveView(VIEWS.MODEL_TRAINING)
+                dispatch(setActiveView(VIEWS.MODEL_TRAINING))
               }} />
             )}
           </div>
@@ -124,8 +125,6 @@ function DashboardLayout() {
       ) : isDatasetView ? (
         <main className="main-content training-layout">
           <Header
-            activeView={activeView}
-            onViewChange={handleViewChange}
             selectedModelId={null}
             onToggleLeftSidebar={() => setMobileLeftOpen((v) => !v)}
           />
@@ -138,8 +137,6 @@ function DashboardLayout() {
       ) : isPredictionView ? (
         <main className="main-content training-layout">
           <Header
-            activeView={activeView}
-            onViewChange={handleViewChange}
             selectedModelId={null}
             onToggleLeftSidebar={() => setMobileLeftOpen((v) => !v)}
           />

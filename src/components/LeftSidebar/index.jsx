@@ -1,10 +1,10 @@
 import './LeftSidebar.css'
 import SidebarMenu from './SidebarMenu'
 
-function LeftSidebar({ className, activeView, onViewChange }) {
+function LeftSidebar({ className }) {
   return (
     <aside className={`left-sidebar ${className || ''}`}>
-      <SidebarMenu activeView={activeView} onViewChange={onViewChange} />
+      <SidebarMenu />
     </aside>
   )
 }

@@ -1,18 +1,13 @@
 import { VIEWS } from '../../constants/views'
+import { useAppSelector } from '../../store/hooks'
+import { selectActiveView } from '../../store/viewSlice'
 
 /**
  * 统一 Header 组件（面包屑仅展示路径，无导航跳转）
- * - 执行预测：模拟实战 / 执行预测
- * - 预测列表：模拟实战 / 预测列表
- * - 运行回测：交易回测 / 运行回测
- * - 回测历史：交易回测 / 回测历史
- * - 模型训练：模型管理 / 模型训练
- * - 模型训练详情：模型管理 / 模型训练 / 训练详情
- * - 模型列表：模型管理 / 模型列表
- * - 数据获取：数据集管理 / 数据获取
- * - 数据集列表：数据集管理 / 数据集列表
  */
-function Header({ activeView, selectedModelId, onToggleLeftSidebar, onToggleRightSidebar, showRightToggle }) {
+function Header({ selectedModelId, onToggleLeftSidebar, onToggleRightSidebar, showRightToggle }) {
+  const activeView = useAppSelector(selectActiveView)
+
   // 面包屑路径映射：[parent, leaf]
   const breadcrumbMap = {
     [VIEWS.PREDICTION_RUN]:  ['模拟实战', '执行预测'],

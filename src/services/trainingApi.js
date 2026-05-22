@@ -21,7 +21,8 @@ export async function runTraining(body = {}) {
  */
 export function createTrainingWebSocket(jobId, { onStarted, onEpoch, onCompleted, onFailed }) {
   const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:'
-  const wsUrl = `${protocol}//${window.location.host}/api/training/${jobId}/ws`
+  const host = import.meta.env.DEV ? 'localhost:8000' : window.location.host
+  const wsUrl = `${protocol}//${host}/api/training/${jobId}/ws`
 
   const ws = new WebSocket(wsUrl)
 

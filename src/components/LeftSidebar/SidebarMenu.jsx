@@ -1,4 +1,6 @@
 import { VIEWS, isViewInGroup } from '../../constants/views'
+import { useAppSelector, useAppDispatch } from '../../store/hooks'
+import { selectActiveView, setActiveView } from '../../store/viewSlice'
 
 /**
  * 侧边栏菜单
@@ -7,7 +9,12 @@ import { VIEWS, isViewInGroup } from '../../constants/views'
  * - 模型管理（含子菜单：模型训练 / 模型列表）
  * - 数据集管理（含子菜单：数据获取 / 数据集列表）
  */
-function SidebarMenu({ activeView, onViewChange }) {
+export default function SidebarMenu() {
+  const dispatch = useAppDispatch()
+  const activeView = useAppSelector(selectActiveView)
+
+  const onViewChange = (view) => dispatch(setActiveView(view))
+
   const hasPredictionSubmenuOpen = isViewInGroup(activeView, 'PREDICTION')
   const hasBacktestSubmenuOpen = isViewInGroup(activeView, 'BACKTEST')
   const hasModelSubmenuOpen = isViewInGroup(activeView, 'MODEL')
@@ -15,10 +22,6 @@ function SidebarMenu({ activeView, onViewChange }) {
 
   return (
     <div className="sidebar-menu">
-      {/* 装饰性搜索框 — 暂无实际功能 */}
-      <div className="search-box" aria-label="搜索框（暂未实现）">
-        <input type="text" placeholder="搜索..." disabled />
-      </div>
       <nav className="menu-nav">
         <div className="menu-title">菜单</div>
         <ul>
@@ -181,5 +184,3 @@ function SidebarMenu({ activeView, onViewChange }) {
     </div>
   )
 }
-
-export default SidebarMenu
